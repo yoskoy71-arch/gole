@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gule 🥀🖤</title>
+    <!-- ئایکۆنێن مۆدێرن بۆ پڕۆفایلی -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- فۆنتەکێ گەلەک نازک و شاهانە -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(125deg, #090514, #180a2b, #2b0c36, #090514);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ستێر و دڵێن لڤۆک د باکگراوندی دا */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            list-style: none;
+            display: block;
+            background: rgba(255, 105, 180, 0.15);
+            bottom: -100px;
+            animation: floatUp 12s linear infinite;
+            border-radius: 50%;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            50% { opacity: 0.5; }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        .particle:nth-child(1) { left: 10%; width: 20px; height: 20px; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 25%; width: 10px; height: 10px; animation-delay: 2s; animation-duration: 8s; }
+        .particle:nth-child(3) { left: 40%; width: 15px; height: 15px; animation-delay: 4s; }
+        .particle:nth-child(4) { left: 60%; width: 22px; height: 22px; animation-delay: 1s; animation-duration: 15s; }
+        .particle:nth-child(5) { left: 75%; width: 8px; height: 8px; animation-delay: 6s; }
+        .particle:nth-child(6) { left: 90%; width: 18px; height: 18px; animation-delay: 3s; }
+
+        /* کارتا سەرەکی */
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 30px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+            z-index: 10;
+            position: relative;
+            animation: cardEntrance 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+            transition: transform 0.4s ease, border-color 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 105, 180, 0.3);
+        }
+
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: scale(0.9) translateY(50px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* بەشێ پڕۆفایلێ کو کلیک ل سەر دبیت */
+        .avatar-link {
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 25px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 135px;
+            height: 135px;
+            transition: transform 0.3s ease;
+        }
+
+        .avatar-link:hover .avatar-container {
+            transform: scale(1.05);
+        }
+
+        /* تاجا لڤۆک */
+        .gold-crown {
+            position: absolute;
+            top: -26px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ffd700;
+            font-size: 30px;
+            filter: drop-shadow(0 4px 8px rgba(255, 215, 0, 0.5));
+            animation: crownFloat 2.5s ease-in-out infinite;
+            z-index: 12;
+        }
+
+        @keyframes crownFloat {
+            0%, 100% { transform: translateX(-50%) translateY(0) rotate(-3deg); }
+            50% { transform: translateX(-50%) translateY(-6px) rotate(3deg); }
+        }
+
+        /* وێنێ تە یێ هاتیە بارکرن ل سەر پۆست ئیمەیج */
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 0 25px rgba(255, 105, 180, 0.3);
+            animation: avatarSway 6s ease-in-out infinite;
+        }
+
+        @keyframes avatarSway {
+            0%, 100% { transform: rotate(-1deg); }
+            50% { transform: rotate(1deg); }
+        }
+
+        /* ناڤنیشان */
+        .name {
+            font-size: 25px;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff758c, #ff7eb3, #fccb90);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4px;
+            text-shadow: 0 0 10px rgba(255, 117, 140, 0.1);
+        }
+
+        .username {
+            font-size: 13px;
+            color: #a39eb5;
+            letter-spacing: 0.5px;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        /* پەیڤێن جوان بۆ گولێ */
+        .quote-section {
+            background: rgba(255, 255, 255, 0.02);
+            border-right: 3px solid #ff758c;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: right;
+            line-height: 1.7;
+        }
+
+        .quote-text {
+            font-size: 13.5px;
+            color: #e2dfeb;
+            font-weight: 600;
+        }
+
+        .quote-subtext {
+            font-size: 11.5px;
+            color: #ff7eb3;
+            margin-top: 8px;
+            display: block;
+            font-style: italic;
+        }
+
+        /* دوگما تیکتۆکێ */
+        .tiktok-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 22px;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #000000, #150d2a);
+            border: 2px solid rgba(0, 242, 254, 0.4);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 15.5px;
+            font-weight: bold;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            animation: buttonPulse 2.5s infinite;
+        }
+
+        @keyframes buttonPulse {
+            0% { transform: scale(1); box-shadow: 0 0 15px rgba(0, 242, 254, 0.2); }
+            50% { transform: scale(1.02); box-shadow: 0 0 25px rgba(254, 9, 121, 0.4), 0 0 10px rgba(0, 242, 254, 0.4); }
+            100% { transform: scale(1); box-shadow: 0 0 15px rgba(0, 242, 254, 0.2); }
+        }
+
+        .tiktok-btn i {
+            color: #00f2fe;
+            font-size: 20px;
+            filter: drop-shadow(2px 0 0 #fe0979);
+        }
+
+        .tiktok-btn span {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-shine {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            animation: shineEffect 3s infinite;
+        }
+
+        @keyframes shineEffect {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .arrow-icon {
+            font-size: 13px;
+            color: #00f2fe;
+            animation: arrowMove 1.5s infinite;
+        }
+
+        @keyframes arrowMove {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-4px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- پارتیکڵێن دناڤ باکگراوندی دا -->
+    <div class="particles">
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+    </div>
+
+    <div class="card">
+        <!-- بەشێ وێنەی کو ڕاستەوخۆ دچیتە سەر تیکتۆکا وێ -->
+        <a href="https://www.tiktok.com/@gule7654" target="_blank" class="avatar-link" title="بۆ لێدانا تیکتۆکێ">
+            <div class="avatar-container">
+                <!-- تاجا زێڕین -->
+                <i class="fa-solid fa-crown gold-crown"></i>
+                <!-- لینکا تە یا تایبەت یا وێنەی -->
+                <img src="https://i.postimg.cc/QtZ72r4K/Screenshot-20260613-200119.jpg" alt="Gule" class="avatar-img">
+            </div>
+        </a>
+
+        <!-- ناڤێ وێ -->
+        <h1 class="name">Gule 🥀🖤</h1>
+        <span class="username">@gule7654</span>
+
+        <!-- پەیڤێن کوور و جوان بۆ گولێ -->
+        <div class="quote-section">
+            <span class="quote-text">« گۆڵ هەمیشە ناڤێ خۆ د پارێزن ب جوانی و بێدەنگیا خۆ، بەڵام تو ئەو گۆڵی یا کو چ جاران ناچلمیت، چونکی ڕەوشت و دڵسۆزیا تە ئاڤا ژیانا تە یە. هەمیشە شاژن بە. » 🥀👑</span>
+            <span class="quote-subtext">— پێشکەشە بۆ کەسایەتیا تە یا بهادار</span>
+        </div>
+
+        <!-- دوگما تیکتۆکێ -->
+        <a href="https://www.tiktok.com/@gule7654" target="_blank" class="tiktok-btn">
+            <div class="btn-shine"></div>
+            <span>
+                <i class="fab fa-tiktok"></i>
+                سەردانا تیکتۆکا من بکە
+            </span>
+            <i class="fa-solid fa-arrow-left arrow-icon"></i>
+        </a>
+    </div>
+
+</body>
+</html>
